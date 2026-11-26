@@ -1,3 +1,5 @@
+import threading 
+
 n1 = int(input())
 n2 = int(input())
 
@@ -12,5 +14,15 @@ try:
 except ValueError as e:
     print(f"{e}")
 
+thread1 = threading.Thread(target=div,args=(n1,n2))
+thread1.start()
+thread1.join()
 
-    
+
+with open("object.py","r") as file:
+    result = file.read()
+    print(result)
+
+with open("object.py","a") as file:
+    result = file.write("this is the extra line added\n")
+    print(result)
